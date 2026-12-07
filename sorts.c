@@ -20,4 +20,16 @@ void prostaya(int* arr, int n)
     }
 }
 
+// I-3 обменная сортировка
+void obmennaya(int* arr, int n)
+{
+    if (arr == NULL || n <= 1) return;
 
+    for (int i = 1; i < n; i++) {
+        for (int j = i; j > 0 && arr[j - 1] > arr[j]; j--) {
+            int tmp = arr[j];
+            arr[j] = arr[j - 1];
+            arr[j - 1] = tmp;
+        }
+    }
+}

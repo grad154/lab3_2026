@@ -4,9 +4,27 @@
 #include <windows.h>
 #include "sorts.h" // Подключаем заголовочный файл с функциями сортировки
 
-// функция создает массив в памяти
-int* sozdat_massiv(int razmer, int ot, int do_chisla) { ... }
-void kopiya(int* otkuda, int* kuda, int razmer) { ... }
+/// функция создает массив в памяти
+int* sozdat_massiv(int razmer, int ot, int do_chisla)
+{
+    int* massiv = (int*)malloc(razmer * sizeof(int));
+    if (massiv == NULL) {
+        printf("ошибка память не выделилась\n");
+        return NULL;
+    }
+
+    for (int k = 0; k < razmer; k++) {
+        massiv[k] = ot + rand() % (do_chisla - ot + 1);
+    }
+    return massiv;
+}
+
+// копируем массив чтобы каждый раз сортировать чистый
+void kopiya(int* otkuda, int* kuda, int razmer) {
+    for (int i = 0; i < razmer; i++) {
+        kuda[i] = otkuda[i];
+    }
+}
 
 int main(void)
 {
@@ -36,6 +54,19 @@ int main(void)
 
     printf("\nмассив на %d элементов создан\n", razmer);
 
+    kopiya(ishodniy, dlya_testa, razmer);
+    start = clock();
+    prostaya(dlya_testa, razmer);
+    end = clock();
+    vremya = (double)(end - start) / CLOCKS_PER_SEC;
+    printf("1 простая сортировка время: %f сек\n", vremya);
+
+    kopiya(ishodniy, dlya_testa, razmer);
+    start = clock();
+    obmennaya(dlya_testa, razmer);
+    end = clock();
+    vremya = (double)(end - start) / CLOCKS_PER_SEC;
+    printf("2 обменная сортировка время: %f сек\n", vremya);
    
 
     return 0;
